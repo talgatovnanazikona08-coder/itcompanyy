@@ -1,0 +1,420 @@
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextKazTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background: url('https://ihde.tsu.ru/wp-content/uploads/2017/10/background-dev_school4.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5); /* прозрачная тёмная накладка */
+    z-index: -1;
+}
+
+h1,h2,h3 { font-weight: 600; margin:0; }
+p { margin:0; }
+
+a { text-decoration: none; color: inherit; }
+
+.glow-line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #08f7fe, transparent);
+    margin: 40px 0;
+    opacity: 0.5;
+}
+
+
+header {
+    position: fixed;
+    width: 100%;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.55);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+}
+
+header .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #08f7fe;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    margin-left: 25px;
+    color: #cfd6e6;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover { color: #08f7fe; }
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.menu-toggle div {
+    width: 25px;
+    height: 3px;
+    background: #08f7fe;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+
+.hero {
+    padding-top: 180px;
+    text-align: center;
+    padding-bottom: 150px;
+    background: radial-gradient(circle at 20% 30%, rgba(8,247,254,0.15), transparent 60%),
+                radial-gradient(circle at 80% 70%, rgba(155,92,255,0.15), transparent 60%);
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInUp 1s forwards;
+}
+
+.hero h1 { font-size: 55px; margin-bottom: 20px; }
+.hero p { font-size: 20px; max-width: 700px; margin: 0 auto; opacity:0.8; }
+
+.btn-main {
+    margin-top: 30px;
+    padding: 14px 35px;
+    border: none;
+    background: linear-gradient(90deg, #08f7fe, #9b5cff);
+    color: #000;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(8,247,254,0.5);
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(8,247,254,0.8);
+}
+
+
+section {
+    padding: 90px 8%;
+    opacity:0;
+    transform: translateY(40px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.2s;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 18px;
+    transition: 0.3s;
+    backdrop-filter: blur(8px);
+    cursor: default;
+}
+
+.card:hover {
+    border-color: #08f7fe;
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(8,247,254,0.2);
+}
+
+
+.faq {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.faq-item:hover { background: rgba(8,247,254,0.1); }
+
+.faq-answer { display:none; margin-top:10px; }
+
+
+form {
+    max-width: 600px;
+    margin: 30px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form textarea, form button {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+}
+
+form input, form textarea { background: rgba(255,255,255,0.05); color:#fff; }
+form textarea { resize: vertical; height:100px; }
+form button { background: #08f7fe; color:#000; font-weight:600; cursor:pointer; transition:0.3s; }
+form button:hover { background: #9b5cff; }
+
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #090b0f;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+
+@media(max-width: 900px){
+    nav { display:none; flex-direction:column; background: rgba(0,0,0,0.95); position:absolute; top:60px; right:0; width:200px; padding:20px; border-radius:0 0 0 10px; }
+    nav.show { display:flex; }
+    .menu-toggle { display:flex; }
+}
+
+
+@keyframes fadeInUp {
+    to { opacity:1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">NextKazTech</div>
+    <div class="menu-toggle" onclick="toggleMenu(this)">
+        <div></div><div></div><div></div>
+    </div>
+    <nav id="nav">
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#team">Команда</a>
+        <a href="#faq">FAQ</a>
+        <a href="#partners">Партнёры</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#" onclick="openLogin()">Личный кабинет</a>
+        <a href="#" onclick="switchLang()">EN/RU</a>
+    </nav>
+</header>
+
+
+<section class="hero" id="home">
+    <h1 data-lang="ru">NextKazTech — технологии, безопасность и инновации</h1>
+    <h1 data-lang="en" style="display:none;">NextKazTech — Technology, Security & Innovation</h1>
+    <p data-lang="ru">Кибербезопасность, разработка сайтов и мобильных приложений — всё для вашего бизнеса.</p>
+    <p data-lang="en" style="display:none;">Cybersecurity, web and mobile app development — everything for your business.</p>
+    <button class="btn-main" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" data-lang="ru">Посмотреть услуги</button>
+    <button class="btn-main" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" data-lang="en" style="display:none;">View Services</button>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- УСЛУГИ -->
+<section id="services">
+    <h2 data-lang="ru">Наши услуги</h2>
+    <h2 data-lang="en" style="display:none;">Our Services</h2>
+    <div class="cards">
+        <div class="card">
+            <h3 data-lang="ru">🔐 Кибербезопасность</h3>
+            <h3 data-lang="en" style="display:none;">🔐 Cybersecurity</h3>
+            <p data-lang="ru">Аудит, защита, устранение уязвимостей, предотвращение атак, настройка шифрования.</p>
+            <p data-lang="en" style="display:none;">Audit, protection, vulnerability elimination, attack prevention, encryption setup.</p>
+        </div>
+        <div class="card">
+            <h3 data-lang="ru">🌐 Разработка сайтов</h3>
+            <h3 data-lang="en" style="display:none;">🌐 Web Development</h3>
+            <p data-lang="ru">Корпоративные сайты, CRM, интернет-магазины, порталы, адаптация, защита от взломов.</p>
+            <p data-lang="en" style="display:none;">Corporate websites, CRM, e-commerce, portals, adaptation, hack protection.</p>
+        </div>
+        <div class="card">
+            <h3 data-lang="ru">📱 Мобильные приложения</h3>
+            <h3 data-lang="en" style="display:none;">📱 Mobile Applications</h3>
+            <p data-lang="ru">Приложения для Android и iOS с высокой безопасностью и удобным интерфейсом.</p>
+            <p data-lang="en" style="display:none;">Android & iOS apps with high security and user-friendly interface.</p>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line"></div>
+
+<section id="cases">
+    <h2 data-lang="ru">Кейсы</h2>
+    <h2 data-lang="en" style="display:none;">Cases</h2>
+    <div class="cards">
+        <div class="card"><h3>Защита корпоративного сайта</h3><p>Полный аудит + защита от DDoS. Результат: 0 успешных атак за 12 месяцев.</p></div>
+        <div class="card"><h3>Мобильное приложение для сервиса</h3><p>Приложение с оплатой и профилями.</p></div>
+        <div class="card"><h3>Разработка защищённой CRM</h3><p>Шифрование данных, роли доступа, аналитика.</p></div>
+    </div>
+</section>
+
+<div class="glow-line"></div>
+
+
+<section id="team">
+    <h2 data-lang="ru">Команда NextKazTech</h2>
+    <h2 data-lang="en" style="display:none;">NextKazTech Team</h2>
+    <div class="cards">
+        <div class="card"><h3>Эксперты по кибербезопасности</h3><p>Анализ уязвимостей, тестирование, защита данных.</p></div>
+        <div class="card"><h3>Веб-разработчики</h3><p>Создают современные и безопасные сайты.</p></div>
+        <div class="card"><h3>Мобильные разработчики</h3><p>Проектируют быстрые и защищённые приложения.</p></div>
+        <div class="card"><h3>Дизайнеры и аналитики</h3><p>Делают интерфейсы удобными, а решения — эффективными.</p></div>
+    </div>
+</section>
+
+<div class="glow-line"></div>
+
+
+<section id="faq">
+<h2 data-lang="ru">FAQ</h2>
+<h2 data-lang="en" style="display:none;">FAQ</h2>
+<div class="faq">
+    <div class="faq-item">
+        <h3>Сколько стоит разработка сайта?</h3>
+        <p class="faq-answer">Цена зависит от сложности. Бесплатная оценка.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Как проходит аудит безопасности?</h3>
+        <p class="faq-answer">Проверка систем, тестирование, отчёт, рекомендации.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Создаёте приложения под iOS и Android?</h3>
+        <p class="faq-answer">Да, кроссплатформенные и нативные решения.</p>
+    </div>
+</div>
+</section>
+
+<div class="glow-line"></div>
+
+
+<section id="contact-form">
+<h2 data-lang="ru">Оставить заявку</h2>
+<h2 data-lang="en" style="display:none;">Request a Quote</h2>
+<form onsubmit="sendForm(event)">
+<input type="text" placeholder="Имя / Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Сообщение / Message" required></textarea>
+<button type="submit" data-lang="ru">Отправить</button>
+<button type="submit" data-lang="en" style="display:none;">Send</button>
+</form>
+</section>
+
+<div class="glow-line"></div>
+
+
+<section id="partners">
+<h2 data-lang="ru">Партнёры</h2>
+<h2 data-lang="en" style="display:none;">Partners</h2>
+<div class="cards">
+    <div class="card"><h3>DigitalSolutions</h3></div>
+    <div class="card"><h3>SecureTech</h3></div>
+    <div class="card"><h3>KazData</h3></div>
+</div>
+</section>
+
+<div class="glow-line"></div>
+
+
+<section id="contacts">
+<h2 data-lang="ru">Контакты</h2>
+<h2 data-lang="en" style="display:none;">Contacts</h2>
+<p>Email: nextkaztech@gmail.com</p>
+<p>Тел: +7 (771) 142-11-56</p>
+<p>Адрес: ул сембинова 23</p>
+</section>
+
+
+
+<div id="loginModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;z-index:1000;">
+    <div style="background:#111; padding:30px; border-radius:12px; max-width:400px; width:90%;">
+        <h2>Личный кабинет / Login</h2>
+        <input type="text" id="username" placeholder="Имя / Name" style="width:100%;margin-bottom:15px;padding:10px;border-radius:8px;border:none;">
+        <input type="password" id="password" placeholder="Пароль / Password" style="width:100%;margin-bottom:15px;padding:10px;border-radius:8px;border:none;">
+        <button onclick="login()" style="width:100%;padding:12px;background:#08f7fe;border:none;color:#000;border-radius:8px;">Войти / Login</button>
+        <button onclick="closeLogin()" style="margin-top:10px;width:100%;padding:12px;background:#9b5cff;border:none;color:#000;border-radius:8px;">Закрыть / Close</button>
+        <p id="loginMsg" style="margin-top:10px;color:#08f7fe;"></p>
+    </div>
+</div>
+
+<script>
+// ===== МЕНЮ-БУРГЕР =====
+function toggleMenu(el){
+    el.classList.toggle('active');
+    document.getElementById('nav').classList.toggle('show');
+}
+
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+    item.addEventListener('click',()=>{ 
+        const ans=item.querySelector('.faq-answer');
+        ans.style.display=(ans.style.display==='block')?'none':'block';
+    });
+});
+
+
+function sendForm(e){
+    e.preventDefault();
+    alert("Форма отправлена! (это пример, добавьте backend)");
+}
+
+
+function openLogin(){ document.getElementById('loginModal').style.display='flex'; }
+function closeLogin(){ document.getElementById('loginModal').style.display='none'; }
+function login(){
+    const user=document.getElementById('username').value;
+    const pass=document.getElementById('password').value;
+    if(user && pass) document.getElementById('loginMsg').innerText='Добро пожаловать, '+user+'!';
+    else document.getElementById('loginMsg').innerText='Введите данные';
+}
+
+
+let lang='ru';
+function switchLang(){
+    lang=(lang==='ru')?'en':'ru';
+    document.querySelectorAll('[data-lang]').forEach(el=>{
+        el.style.display=(el.getAttribute('data-lang')===lang)?'':'none';
+    });
+}
+</script>
+
+</body>
+</html>
